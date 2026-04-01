@@ -186,6 +186,7 @@ export default function PollPage() {
             responses={poll.responses}
             participants={participants}
             pollStatus={poll.status}
+            pollId={poll.id}
             onVoteSubmit={handleVoteSubmit}
             onDeleteParticipant={handleDeleteParticipant}
           />

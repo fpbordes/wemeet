@@ -8,21 +8,24 @@ interface VotingGridProps {
   responses: PollResponse[]
   participants: string[]
   pollStatus: PollStatus
+  pollId: string
   onVoteSubmit: (name: string, votes: Record<string, VoteValue>) => Promise<void>
   onDeleteParticipant: (name: string) => Promise<void>
 }
 
-const VOTE_CYCLE: VoteValue[] = ['yes', 'maybe', 'no']
+const VOTE_CYCLE: VoteValue[] = ['no', 'yes', 'maybe']
 
 export default function VotingGrid({
   options,
   responses,
   participants,
   pollStatus,
+  pollId,
   onVoteSubmit,
   onDeleteParticipant,
 }: VotingGridProps) {
   const [newName, setNewName] = useState('')
+  const [newEmail, setNewEmail] = useState('')
   const [newVotes, setNewVotes] = useState<Record<string, VoteValue>>({})
   const [isAdding, setIsAdding] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -46,7 +49,7 @@ export default function VotingGrid({
   const cycleVote = (optionId: string, isEdit: boolean) => {
     const setter = isEdit ? setEditVotes : setNewVotes
     const current = isEdit ? editVotes : newVotes
-    const currentVote = current[optionId] || 'yes'
+    const currentVote = current[optionId] || 'no'
     const idx = VOTE_CYCLE.indexOf(currentVote)
     const next = VOTE_CYCLE[(idx + 1) % 3]
     setter(prev => ({ ...prev, [optionId]: next }))
@@ -67,21 +70,41 @@ export default function VotingGrid({
     if (!editingParticipant) return
     setSaving(true)
     await onVoteSubmit(editingParticipant, editVotes)
+    sendNotification(editingParticipant, '', 'vote_updated')
     setEditingParticipant(null)
     setEditVotes({})
     setSaving(false)
   }
 
+  const sendNotification = async (name: string, email: string, event: 'new_vote' | 'vote_updated') => {
+    try {
+      const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
+      await fetch(`${supabaseUrl}/functions/v1/wemeet-notify`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          poll_id: pollId,
+          participant_name: name,
+          participant_email: email || undefined,
+          event,
+        }),
+      })
+    } catch {
+      // Silent fail - notifications are best-effort
+    }
+  }
+
   const submitNew = async () => {
     if (!newName.trim()) return
-    // Fill missing votes with 'no'
     const allVotes: Record<string, VoteValue> = {}
     options.forEach(opt => {
       allVotes[opt.id] = newVotes[opt.id] || 'no'
     })
     setSaving(true)
     await onVoteSubmit(newName.trim(), allVotes)
+    sendNotification(newName.trim(), newEmail.trim(), 'new_vote')
     setNewName('')
+    setNewEmail('')
     setNewVotes({})
     setIsAdding(false)
     setSaving(false)
@@ -98,6 +121,28 @@ export default function VotingGrid({
     <div className="overflow-x-auto">
       <table className="w-full">
         <thead>
+          {/* Month headers row */}
+          <tr>
+            <th />
+            {(() => {
+              const monthGroups: { label: string; span: number }[] = []
+              options.forEach(opt => {
+                const label = format(parseISO(opt.start_at), 'MMM yyyy').toUpperCase()
+                const last = monthGroups[monthGroups.length - 1]
+                if (last && last.label === label) {
+                  last.span++
+                } else {
+                  monthGroups.push({ label, span: 1 })
+                }
+              })
+              return monthGroups.map((g, i) => (
+                <th key={i} colSpan={g.span} className="text-left text-xs font-medium text-gray-400 pb-1 px-2">
+                  {g.label}
+                </th>
+              ))
+            })()}
+          </tr>
+          {/* Date columns */}
           <tr>
             <th className="text-left py-2 px-3 text-sm font-normal text-gray-500 min-w-[160px]" />
             {options.map(opt => {
@@ -218,15 +263,24 @@ export default function VotingGrid({
               {isAdding ? (
                 <tr className="bg-indigo-50/50">
                   <td className="py-2 px-3">
-                    <input
-                      type="text"
-                      value={newName}
-                      onChange={e => setNewName(e.target.value)}
-                      placeholder="Your name"
-                      autoFocus
-                      className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                      onKeyDown={e => e.key === 'Enter' && submitNew()}
-                    />
+                    <div className="space-y-1">
+                      <input
+                        type="text"
+                        value={newName}
+                        onChange={e => setNewName(e.target.value)}
+                        placeholder="Your name"
+                        autoFocus
+                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      />
+                      <input
+                        type="email"
+                        value={newEmail}
+                        onChange={e => setNewEmail(e.target.value)}
+                        placeholder="Email (optional)"
+                        className="w-full border border-gray-200 rounded px-2 py-1 text-xs text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        onKeyDown={e => e.key === 'Enter' && submitNew()}
+                      />
+                    </div>
                   </td>
                   {options.map(opt => (
                     <td key={opt.id} className="text-center py-2 px-2">
@@ -234,7 +288,7 @@ export default function VotingGrid({
                         onClick={() => cycleVote(opt.id, false)}
                         className="cursor-pointer"
                       >
-                        <VoteIcon vote={newVotes[opt.id] || 'yes'} />
+                        <VoteIcon vote={newVotes[opt.id] || 'no'} />
                       </button>
                     </td>
                   ))}
