@@ -79,20 +79,20 @@ export default function PollComments({ pollId }: PollCommentsProps) {
           value={name}
           onChange={e => setName(e.target.value)}
           placeholder="Your name"
-          className="border border-gray-300 rounded-lg px-3 py-2 text-sm w-32 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="border border-gray-300 rounded-lg px-3 py-2 text-sm w-32 focus:outline-none focus:ring-2 focus:ring-primary-500"
         />
         <input
           type="text"
           value={content}
           onChange={e => setContent(e.target.value)}
           placeholder="Leave a comment on this poll (visible to everyone)"
-          className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
           onKeyDown={e => e.key === 'Enter' && handleSubmit()}
         />
         <button
           onClick={handleSubmit}
           disabled={saving || !name.trim() || !content.trim()}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm disabled:opacity-50 cursor-pointer"
+          className="bg-primary-600 text-white px-4 py-2 rounded-lg text-sm disabled:opacity-50 cursor-pointer"
         >
           Post
         </button>

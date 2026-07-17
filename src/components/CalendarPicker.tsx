@@ -89,9 +89,9 @@ export default function CalendarPicker({ selectedDates, onDateToggle }: Calendar
                 aspect-square flex items-center justify-center text-sm rounded-lg transition-colors cursor-pointer
                 ${!inMonth ? 'text-gray-300' : ''}
                 ${past ? 'text-gray-300 cursor-not-allowed' : ''}
-                ${selected ? 'bg-indigo-600 text-white font-medium' : ''}
-                ${!selected && inMonth && !past ? 'hover:bg-indigo-50 text-gray-700' : ''}
-                ${isToday && !selected ? 'ring-1 ring-indigo-300' : ''}
+                ${selected ? 'bg-primary-600 text-white font-medium' : ''}
+                ${!selected && inMonth && !past ? 'hover:bg-primary-50 text-gray-700' : ''}
+                ${isToday && !selected ? 'ring-1 ring-primary-300' : ''}
               `}
             >
               {format(d, 'd')}

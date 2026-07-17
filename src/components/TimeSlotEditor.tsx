@@ -93,7 +93,7 @@ export default function TimeSlotEditor({
                 ))}
                 <button
                   onClick={() => onAddTimeSlot(slot.date)}
-                  className="flex items-center gap-1 text-xs text-indigo-600 hover:text-indigo-800 cursor-pointer mt-1"
+                  className="flex items-center gap-1 text-xs text-primary-600 hover:text-primary-800 cursor-pointer mt-1"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add time option

@@ -64,7 +64,7 @@ export default function PollAdminPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-2 border-primary-600 border-t-transparent rounded-full" />
       </div>
     )
   }
@@ -86,13 +86,13 @@ export default function PollAdminPage() {
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CalendarDays className="w-6 h-6 text-indigo-600" />
+            <CalendarDays className="w-6 h-6 text-primary-600" />
             <span className="text-lg font-semibold text-gray-900">WeMeet</span>
           </div>
           <div className="flex items-center gap-2">
             <button
               onClick={() => navigate(`/p/${token}`)}
-              className="text-sm text-indigo-600 hover:underline cursor-pointer"
+              className="text-sm text-primary-600 hover:underline cursor-pointer"
             >
               View poll
             </button>
@@ -118,7 +118,7 @@ export default function PollAdminPage() {
             />
             <button
               onClick={copyLink}
-              className="flex items-center gap-1 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors cursor-pointer"
+              className="flex items-center gap-1 bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors cursor-pointer"
             >
               {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
               {copied ? 'Copied!' : 'Copy'}

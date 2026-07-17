@@ -153,7 +153,7 @@ export default function VotingGrid({
               return (
                 <th key={opt.id} className="text-center py-2 px-2 min-w-[80px]">
                   <div className="text-xs text-gray-500 uppercase">{format(d, 'EEE')}</div>
-                  <div className={`text-lg font-semibold ${isBest ? 'text-indigo-600' : 'text-gray-900'}`}>
+                  <div className={`text-lg font-semibold ${isBest ? 'text-primary-600' : 'text-gray-900'}`}>
                     {format(d, 'd')}
                   </div>
                   {opt.end_at && (
@@ -168,7 +168,7 @@ export default function VotingGrid({
                       )}
                     </>
                   )}
-                  <div className={`text-xs mt-1 ${isBest ? 'text-indigo-600 font-medium' : 'text-gray-400'}`}>
+                  <div className={`text-xs mt-1 ${isBest ? 'text-primary-600 font-medium' : 'text-gray-400'}`}>
                     {count.total > 0 && (
                       <>
                         {count.total}{count.maybe > 0 && <span className="text-amber-500">*</span>}
@@ -189,7 +189,7 @@ export default function VotingGrid({
               <tr key={name} className="hover:bg-gray-50">
                 <td className="py-2 px-3 text-sm text-gray-700">
                   <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xs font-medium shrink-0">
+                    <div className="w-7 h-7 rounded-full bg-primary-100 text-primary-700 flex items-center justify-center text-xs font-medium shrink-0">
                       {name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()}
                     </div>
                     <span className="truncate">{name}</span>
@@ -247,7 +247,7 @@ export default function VotingGrid({
                     <button
                       onClick={saveEdit}
                       disabled={saving}
-                      className="text-xs bg-indigo-600 text-white px-2 py-1 rounded cursor-pointer"
+                      className="text-xs bg-primary-600 text-white px-2 py-1 rounded cursor-pointer"
                     >
                       Save
                     </button>
@@ -261,7 +261,7 @@ export default function VotingGrid({
           {pollStatus === 'open' && (
             <>
               {isAdding ? (
-                <tr className="bg-indigo-50/50">
+                <tr className="bg-primary-50/50">
                   <td className="py-2 px-3">
                     <div className="space-y-1">
                       <input
@@ -270,14 +270,14 @@ export default function VotingGrid({
                         onChange={e => setNewName(e.target.value)}
                         placeholder="Your name"
                         autoFocus
-                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
                       />
                       <input
                         type="email"
                         value={newEmail}
                         onChange={e => setNewEmail(e.target.value)}
                         placeholder="Email (optional)"
-                        className="w-full border border-gray-200 rounded px-2 py-1 text-xs text-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                        className="w-full border border-gray-200 rounded px-2 py-1 text-xs text-gray-500 focus:outline-none focus:ring-2 focus:ring-primary-500"
                         onKeyDown={e => e.key === 'Enter' && submitNew()}
                       />
                     </div>
@@ -296,7 +296,7 @@ export default function VotingGrid({
                     <button
                       onClick={submitNew}
                       disabled={saving || !newName.trim()}
-                      className="text-xs bg-indigo-600 text-white px-2 py-1 rounded disabled:opacity-50 cursor-pointer"
+                      className="text-xs bg-primary-600 text-white px-2 py-1 rounded disabled:opacity-50 cursor-pointer"
                     >
                       {saving ? '...' : 'Save'}
                     </button>
@@ -313,7 +313,7 @@ export default function VotingGrid({
                   <td colSpan={options.length + 1} className="py-3 px-3">
                     <button
                       onClick={() => setIsAdding(true)}
-                      className="flex items-center gap-1 text-sm text-indigo-600 hover:text-indigo-800 cursor-pointer"
+                      className="flex items-center gap-1 text-sm text-primary-600 hover:text-primary-800 cursor-pointer"
                     >
                       <UserPlus className="w-4 h-4" />
                       Add your availability

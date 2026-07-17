@@ -10,12 +10,12 @@ export default function HomePage() {
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CalendarDays className="w-7 h-7 text-indigo-600" />
+            <CalendarDays className="w-7 h-7 text-primary-600" />
             <span className="text-xl font-semibold text-gray-900">WeMeet</span>
           </div>
           <button
             onClick={() => navigate('/new')}
-            className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors cursor-pointer"
+            className="bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors cursor-pointer"
           >
             + New Poll
           </button>
@@ -34,7 +34,7 @@ export default function HomePage() {
           </p>
           <button
             onClick={() => navigate('/new')}
-            className="bg-indigo-600 text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-indigo-700 transition-colors cursor-pointer"
+            className="bg-primary-600 text-white px-8 py-3 rounded-lg text-lg font-medium hover:bg-primary-700 transition-colors cursor-pointer"
           >
             Create a Poll
           </button>
@@ -42,21 +42,21 @@ export default function HomePage() {
           {/* Features */}
           <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-8 text-left">
             <div className="flex gap-3">
-              <Users className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" />
+              <Users className="w-5 h-5 text-primary-600 mt-0.5 shrink-0" />
               <div>
                 <h3 className="font-medium text-gray-900">No sign-up</h3>
                 <p className="text-sm text-gray-500">Participants vote with just their name</p>
               </div>
             </div>
             <div className="flex gap-3">
-              <Clock className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" />
+              <Clock className="w-5 h-5 text-primary-600 mt-0.5 shrink-0" />
               <div>
                 <h3 className="font-medium text-gray-900">Time zones</h3>
                 <p className="text-sm text-gray-500">Automatic timezone conversion</p>
               </div>
             </div>
             <div className="flex gap-3">
-              <Zap className="w-5 h-5 text-indigo-600 mt-0.5 shrink-0" />
+              <Zap className="w-5 h-5 text-primary-600 mt-0.5 shrink-0" />
               <div>
                 <h3 className="font-medium text-gray-900">Instant results</h3>
                 <p className="text-sm text-gray-500">See the best option in real-time</p>
@@ -68,7 +68,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer className="py-4 text-center text-sm text-gray-400">
-        Powered by <a href="https://wesmart.com" className="text-indigo-500 hover:underline" target="_blank" rel="noopener noreferrer">WeSmart</a>
+        Powered by <a href="https://wesmart.com" className="text-primary-500 hover:underline" target="_blank" rel="noopener noreferrer">WeSmart</a>
       </footer>
     </div>
   )
