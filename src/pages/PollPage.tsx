@@ -103,7 +103,7 @@ export default function PollPage() {
   if (loading) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <div className="animate-spin w-8 h-8 border-2 border-indigo-600 border-t-transparent rounded-full" />
+        <div className="animate-spin w-8 h-8 border-2 border-primary-600 border-t-transparent rounded-full" />
       </div>
     )
   }
@@ -134,7 +134,7 @@ export default function PollPage() {
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <CalendarDays className="w-6 h-6 text-indigo-600" />
+            <CalendarDays className="w-6 h-6 text-primary-600" />
             <span className="text-lg font-semibold text-gray-900">WeMeet</span>
           </div>
         </div>
@@ -142,7 +142,7 @@ export default function PollPage() {
 
       <main className="max-w-5xl mx-auto px-4 py-8">
         {/* Poll Header */}
-        <div className="bg-white rounded-lg border-l-4 border-l-indigo-600 border border-gray-200 p-6 mb-6">
+        <div className="bg-white rounded-lg border-l-4 border-l-primary-600 border border-gray-200 p-6 mb-6">
           <h1 className="text-xl font-semibold text-gray-900">{poll.title}</h1>
           <p className="text-sm text-gray-500 mt-1">
             {poll.created_by_name && `by ${poll.created_by_name} · `}
@@ -197,7 +197,7 @@ export default function PollPage() {
 
         {/* Footer */}
         <footer className="py-4 text-center text-sm text-gray-400">
-          Powered by <a href="https://wesmart.com" className="text-indigo-500 hover:underline" target="_blank" rel="noopener noreferrer">WeSmart</a>
+          Powered by <a href="https://wesmart.com" className="text-primary-500 hover:underline" target="_blank" rel="noopener noreferrer">WeSmart</a>
         </footer>
       </main>
     </div>

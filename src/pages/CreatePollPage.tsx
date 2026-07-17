@@ -128,7 +128,7 @@ export default function CreatePollPage() {
           <button onClick={() => navigate('/')} className="text-gray-400 hover:text-gray-600 cursor-pointer">
             <ArrowLeft className="w-5 h-5" />
           </button>
-          <CalendarDays className="w-6 h-6 text-indigo-600" />
+          <CalendarDays className="w-6 h-6 text-primary-600" />
           <span className="text-lg font-semibold text-gray-900">Create a Poll</span>
         </div>
       </header>
@@ -151,7 +151,7 @@ export default function CreatePollPage() {
                 value={title}
                 onChange={e => setTitle(e.target.value)}
                 placeholder="e.g. Team meeting"
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -163,7 +163,7 @@ export default function CreatePollPage() {
                 value={location}
                 onChange={e => setLocation(e.target.value)}
                 placeholder="e.g. Online, Office, ..."
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
               />
             </div>
             <div>
@@ -175,7 +175,7 @@ export default function CreatePollPage() {
                 onChange={e => setDescription(e.target.value)}
                 placeholder="Add an agenda or notes..."
                 rows={3}
-                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent resize-y"
+                className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-y"
               />
             </div>
           </div>
@@ -193,7 +193,7 @@ export default function CreatePollPage() {
               <button
                 type="button"
                 onClick={() => setSpecifyTimes(!specifyTimes)}
-                className={`relative w-10 h-5 rounded-full transition-colors cursor-pointer ${specifyTimes ? 'bg-indigo-600' : 'bg-gray-300'}`}
+                className={`relative w-10 h-5 rounded-full transition-colors cursor-pointer ${specifyTimes ? 'bg-primary-600' : 'bg-gray-300'}`}
               >
                 <span className={`absolute top-0.5 left-0.5 w-4 h-4 bg-white rounded-full transition-transform ${specifyTimes ? 'translate-x-5' : ''}`} />
               </button>
@@ -239,7 +239,7 @@ export default function CreatePollPage() {
           <button
             onClick={handleSubmit}
             disabled={saving}
-            className="bg-indigo-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50 cursor-pointer"
+            className="bg-primary-600 text-white px-6 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 cursor-pointer"
           >
             {saving ? 'Creating...' : 'Create Poll'}
           </button>
