@@ -1,13 +1,17 @@
 import { useState, useEffect } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
-import { CalendarDays, Copy, Check, Settings, Trash2, Lock } from 'lucide-react'
+import { CalendarDays, Copy, Check, Settings, Trash2, Lock, CalendarCheck } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import type { Poll } from '../types/poll'
+import type { Poll, PollOption } from '../types/poll'
+import { formatOptionLabel } from '../lib/pollFormat'
 
 export default function PollAdminPage() {
   const { token, adminToken } = useParams<{ token: string; adminToken: string }>()
   const navigate = useNavigate()
   const [poll, setPoll] = useState<Poll | null>(null)
+  const [options, setOptions] = useState<PollOption[]>([])
+  const [selectedOptionId, setSelectedOptionId] = useState<string>('')
+  const [confirming, setConfirming] = useState(false)
   const [loading, setLoading] = useState(true)
   const [copied, setCopied] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -29,7 +33,15 @@ export default function PollAdminPage() {
         return
       }
 
+      const { data: opts } = await supabase
+        .from('meeting_poll_options')
+        .select('*')
+        .eq('poll_id', data.id)
+        .order('sort_order')
+
       setPoll(data)
+      setOptions(opts || [])
+      setSelectedOptionId(data.chosen_option_id || '')
       setLoading(false)
     }
     loadPoll()
@@ -47,10 +59,34 @@ export default function PollAdminPage() {
     if (!poll) return
     await supabase
       .from('meeting_polls')
-      .update({ status: 'closed' })
+      .update({ status: 'closed', updated_at: new Date().toISOString() })
       .eq('id', poll.id)
     setPoll({ ...poll, status: 'closed' })
   }
+
+  // Confirm the winning slot. Mirrors the canonical backend brick
+  // `executeCloseMeetingPoll` (shared/supabase/.../tools/meeting-polls.ts):
+  // sets chosen_option_id + status='closed' in one write.
+  const confirmOption = async () => {
+    if (!poll || !selectedOptionId) return
+    setConfirming(true)
+    const { error: updateError } = await supabase
+      .from('meeting_polls')
+      .update({
+        chosen_option_id: selectedOptionId,
+        status: 'closed',
+        updated_at: new Date().toISOString(),
+      })
+      .eq('id', poll.id)
+    setConfirming(false)
+    if (updateError) {
+      setError('Could not confirm the time. Please try again.')
+      return
+    }
+    setPoll({ ...poll, chosen_option_id: selectedOptionId, status: 'closed' })
+  }
+
+  const chosenOption = options.find(o => o.id === poll?.chosen_option_id) || null
 
   const deletePoll = async () => {
     if (!poll || !confirm('Are you sure you want to delete this poll?')) return
@@ -128,6 +164,50 @@ export default function PollAdminPage() {
             Share this link with participants. They can vote without creating an account.
           </p>
         </div>
+
+        {/* Confirm the final time */}
+        {options.length > 0 && (
+          <div className="bg-white rounded-lg border border-gray-200 p-6 mb-6">
+            <div className="flex items-center gap-2 mb-1">
+              <CalendarCheck className="w-4 h-4 text-primary-600" />
+              <h2 className="font-medium text-gray-900">Confirm the final time</h2>
+            </div>
+            <p className="text-sm text-gray-500 mb-4">
+              Pick the winning slot. Participants will see it highlighted on the poll, and voting closes.
+            </p>
+
+            {chosenOption ? (
+              <div className="flex items-center gap-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
+                <CalendarCheck className="w-5 h-5 text-emerald-600 shrink-0" />
+                <div>
+                  <div className="text-sm font-medium text-emerald-800">{formatOptionLabel(chosenOption)}</div>
+                  <div className="text-xs text-emerald-600">Confirmed — participants can see the final time.</div>
+                </div>
+              </div>
+            ) : (
+              <div className="flex flex-col sm:flex-row gap-2">
+                <select
+                  value={selectedOptionId}
+                  onChange={e => setSelectedOptionId(e.target.value)}
+                  className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent cursor-pointer"
+                >
+                  <option value="">Select the winning slot…</option>
+                  {options.map(opt => (
+                    <option key={opt.id} value={opt.id}>{formatOptionLabel(opt)}</option>
+                  ))}
+                </select>
+                <button
+                  onClick={confirmOption}
+                  disabled={!selectedOptionId || confirming}
+                  className="flex items-center justify-center gap-1 bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary-700 transition-colors disabled:opacity-50 cursor-pointer whitespace-nowrap"
+                >
+                  <CalendarCheck className="w-4 h-4" />
+                  {confirming ? 'Confirming…' : 'Confirm & close'}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
 
         {/* Actions */}
         <div className="bg-white rounded-lg border border-gray-200 p-6">
