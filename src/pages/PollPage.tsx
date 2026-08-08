@@ -155,7 +155,7 @@ export default function PollPage() {
             </div>
             <div>
               <div className="text-xs font-medium text-emerald-600 uppercase tracking-wide">Confirmed time</div>
-              <div className="text-base font-semibold text-emerald-900">{formatOptionLabel(chosenOption)}</div>
+              <div className="text-base font-semibold text-emerald-900">{formatOptionLabel(chosenOption, poll.timezone)}</div>
             </div>
           </div>
         )}
@@ -195,7 +195,9 @@ export default function PollPage() {
             </div>
             <div className="flex items-center gap-2 text-sm text-gray-500">
               <Globe className="w-4 h-4" />
-              {poll.timezone}
+              <span title="All times below are shown in the poll's timezone">
+                Times in {poll.timezone}
+              </span>
               <span className="ml-2">{poll.options.length} options</span>
             </div>
           </div>
@@ -206,6 +208,7 @@ export default function PollPage() {
             participants={participants}
             pollStatus={poll.status}
             pollId={poll.id}
+            timezone={poll.timezone}
             onVoteSubmit={handleVoteSubmit}
             onDeleteParticipant={handleDeleteParticipant}
           />

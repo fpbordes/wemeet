@@ -180,7 +180,7 @@ export default function PollAdminPage() {
               <div className="flex items-center gap-3 p-3 bg-emerald-50 border border-emerald-200 rounded-lg">
                 <CalendarCheck className="w-5 h-5 text-emerald-600 shrink-0" />
                 <div>
-                  <div className="text-sm font-medium text-emerald-800">{formatOptionLabel(chosenOption)}</div>
+                  <div className="text-sm font-medium text-emerald-800">{formatOptionLabel(chosenOption, poll.timezone)}</div>
                   <div className="text-xs text-emerald-600">Confirmed — participants can see the final time.</div>
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default function PollAdminPage() {
                 >
                   <option value="">Select the winning slot…</option>
                   {options.map(opt => (
-                    <option key={opt.id} value={opt.id}>{formatOptionLabel(opt)}</option>
+                    <option key={opt.id} value={opt.id}>{formatOptionLabel(opt, poll.timezone)}</option>
                   ))}
                 </select>
                 <button

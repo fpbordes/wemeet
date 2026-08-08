@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import { format, parseISO } from 'date-fns'
 import { Check, X, Minus, UserPlus, MoreHorizontal, Trash2 } from 'lucide-react'
 import type { PollOption, PollResponse, VoteValue, PollStatus } from '../types/poll'
+import { zonedSlotParts } from '../lib/pollFormat'
 
 interface VotingGridProps {
   options: PollOption[]
@@ -9,6 +9,9 @@ interface VotingGridProps {
   participants: string[]
   pollStatus: PollStatus
   pollId: string
+  /** The poll's timezone (meeting_polls.timezone) — every slot is rendered in it,
+   *  never the viewer's local zone, so all participants read the same hour/day. */
+  timezone: string
   onVoteSubmit: (name: string, votes: Record<string, VoteValue>) => Promise<void>
   onDeleteParticipant: (name: string) => Promise<void>
 }
@@ -21,6 +24,7 @@ export default function VotingGrid({
   participants,
   pollStatus,
   pollId,
+  timezone,
   onVoteSubmit,
   onDeleteParticipant,
 }: VotingGridProps) {
@@ -127,7 +131,7 @@ export default function VotingGrid({
             {(() => {
               const monthGroups: { label: string; span: number }[] = []
               options.forEach(opt => {
-                const label = format(parseISO(opt.start_at), 'MMM yyyy').toUpperCase()
+                const label = zonedSlotParts(opt.start_at, timezone).monthYear.toUpperCase()
                 const last = monthGroups[monthGroups.length - 1]
                 if (last && last.label === label) {
                   last.span++
@@ -146,19 +150,19 @@ export default function VotingGrid({
           <tr>
             <th className="text-left py-2 px-3 text-sm font-normal text-gray-500 min-w-[160px]" />
             {options.map(opt => {
-              const d = parseISO(opt.start_at)
+              const parts = zonedSlotParts(opt.start_at, timezone)
               const count = optionCounts.find(c => c.optionId === opt.id)!
               const isBest = count.total === maxTotal && maxTotal > 0
 
               return (
                 <th key={opt.id} className="text-center py-2 px-2 min-w-[80px]">
-                  <div className="text-xs text-gray-500 uppercase">{format(d, 'EEE')}</div>
+                  <div className="text-xs text-gray-500 uppercase">{parts.weekday}</div>
                   <div className={`text-lg font-semibold ${isBest ? 'text-primary-600' : 'text-gray-900'}`}>
-                    {format(d, 'd')}
+                    {parts.day}
                   </div>
                   {opt.end_at && (
                     <>
-                      <div className="text-xs text-gray-500">{format(d, 'h:mm a')}</div>
+                      <div className="text-xs text-gray-500">{parts.time}</div>
                       {opt.duration_minutes && (
                         <div className="text-xs text-gray-400">
                           {opt.duration_minutes >= 60
