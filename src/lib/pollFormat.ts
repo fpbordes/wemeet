@@ -60,3 +60,21 @@ export function zonedSlotParts(startAtIso: string, timeZone: string): ZonedSlotP
     time: getFormatter(timeZone, { hour: 'numeric', minute: '2-digit', hour12: true }).format(d),
   }
 }
+
+/**
+ * Full single-line label for one option, rendered in the poll's `timeZone`,
+ * e.g. "Mon, Aug 10 · 2:00 PM" — or "Mon, Aug 10" for an all-day option.
+ *
+ * Built on {@link zonedSlotParts} so the admin "confirm the final time" selector
+ * and the public "confirmed" banner read a slot exactly the way the voting grid
+ * does: one timezone-aware source of truth, no viewer-local drift.
+ */
+export function formatOptionLabel(
+  option: { start_at: string; end_at: string | null },
+  timeZone: string,
+): string {
+  const parts = zonedSlotParts(option.start_at, timeZone)
+  const month = parts.monthYear.split(' ')[0] // "Aug 2026" -> "Aug"
+  const datePart = `${parts.weekday}, ${month} ${parts.day}`
+  return option.end_at ? `${datePart} · ${parts.time}` : datePart
+}

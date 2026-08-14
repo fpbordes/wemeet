@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react'
 import { useParams } from 'react-router-dom'
-import { CalendarDays, MapPin, Globe } from 'lucide-react'
+import { CalendarDays, MapPin, Globe, CalendarCheck } from 'lucide-react'
 import { supabase } from '../lib/supabase'
 import type { PollWithDetails, PollResponse, VoteValue } from '../types/poll'
 import VotingGrid from '../components/VotingGrid'
 import PollComments from '../components/PollComments'
+import { formatOptionLabel } from '../lib/pollFormat'
 
 export default function PollPage() {
   const { token } = useParams<{ token: string }>()
@@ -123,6 +124,11 @@ export default function PollPage() {
   // Get unique participants
   const participants = [...new Set(poll.responses.map(r => r.participant_name))]
 
+  // The winning slot, once the organizer has confirmed it.
+  const chosenOption = poll.chosen_option_id
+    ? poll.options.find(o => o.id === poll.chosen_option_id) || null
+    : null
+
   // Format creation date
   const createdAt = new Date(poll.created_at)
   const daysAgo = Math.floor((Date.now() - createdAt.getTime()) / (1000 * 60 * 60 * 24))
@@ -141,6 +147,19 @@ export default function PollPage() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-8">
+        {/* Confirmed slot banner */}
+        {chosenOption && (
+          <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-4 mb-6 flex items-center gap-3">
+            <div className="w-9 h-9 rounded-full bg-emerald-500 flex items-center justify-center shrink-0">
+              <CalendarCheck className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <div className="text-xs font-medium text-emerald-600 uppercase tracking-wide">Confirmed time</div>
+              <div className="text-base font-semibold text-emerald-900">{formatOptionLabel(chosenOption, poll.timezone)}</div>
+            </div>
+          </div>
+        )}
+
         {/* Poll Header */}
         <div className="bg-white rounded-lg border-l-4 border-l-primary-600 border border-gray-200 p-6 mb-6">
           <h1 className="text-xl font-semibold text-gray-900">{poll.title}</h1>
